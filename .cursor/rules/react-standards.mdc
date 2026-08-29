@@ -1,0 +1,196 @@
+---
+description: React 19.2.8 development standards
+globs:
+  - "**/*.tsx"
+  - "**/*.jsx"
+alwaysApply: false
+---
+
+# React Development Standards
+
+## React Version
+
+The project uses React 19.2.8.
+
+Use modern React patterns when appropriate, but always prioritize consistency with the existing codebase.
+
+Do not introduce a new React pattern simply because it is newer.
+
+## Components
+
+Use functional components.
+
+Prefer:
+
+function UserProfile({ user }: UserProfileProps) {
+  return <div>{user.name}</div>;
+}
+
+Avoid class components unless required by an existing dependency or legacy implementation.
+
+## Component Responsibility
+
+A component should primarily handle:
+
+- Rendering
+- User interaction
+- UI state
+- Component composition
+
+Avoid putting complex business logic directly inside components.
+
+Move complex or reusable logic into:
+
+- Custom hooks
+- Services
+- Utility functions
+- Domain modules
+
+when appropriate.
+
+## Component Size
+
+Do not split components simply because they are long.
+
+Consider splitting when a component:
+
+- Has multiple unrelated responsibilities.
+- Contains reusable UI.
+- Contains complex conditional rendering.
+- Contains substantial business logic.
+- Is difficult to test or understand.
+
+## Props
+
+Define explicit TypeScript types for component props.
+
+Prefer:
+
+interface UserCardProps {
+  name: string;
+  email: string;
+  onSelect: (id: string) => void;
+}
+
+Avoid:
+
+interface UserCardProps {
+  data: any;
+}
+
+Only expose props that the component actually needs.
+
+## Derived Values
+
+Do not store derived values in state.
+
+Prefer:
+
+const fullName = `${firstName} ${lastName}`;
+
+instead of maintaining separate state for fullName.
+
+## useState
+
+Use state only when the value represents information that can change and requires a render.
+
+Before adding state, determine whether the value can be:
+
+- Derived from props.
+- Derived from existing state.
+- Calculated during rendering.
+
+## useEffect
+
+Do not use useEffect for simple calculations or derived values.
+
+Use effects primarily when synchronizing React with an external system or performing an actual side effect.
+
+Before adding useEffect, consider whether the logic belongs in:
+
+- An event handler.
+- A derived value.
+- A custom hook.
+- An existing data fetching mechanism.
+
+Avoid effects that simply synchronize one piece of React state with another.
+
+## useMemo and useCallback
+
+Do not automatically use useMemo or useCallback.
+
+Use memoization only when:
+
+- There is a meaningful performance reason.
+- A stable reference is actually required.
+- The existing project architecture uses it consistently.
+
+Avoid premature optimization.
+
+## Hooks
+
+Follow the Rules of Hooks.
+
+Custom hooks should have a clear responsibility.
+
+Prefer:
+
+useUserProfile()
+
+over a generic hook that handles unrelated application concerns.
+
+Do not create custom hooks simply to wrap trivial code unless the abstraction provides meaningful value.
+
+## Event Handlers
+
+Keep event handlers focused.
+
+Move complex business operations into appropriate services, hooks, or domain logic.
+
+Prefer:
+
+const handleSubmit = async () => {
+  await createUser(formData);
+};
+
+over placing the complete API and business workflow directly inside the JSX component.
+
+## Lists
+
+Always use stable keys.
+
+Prefer:
+
+items.map(item => (
+  <UserCard key={item.id} user={item} />
+))
+
+Avoid array indexes as keys when list items can be reordered, inserted, or removed.
+
+## Conditional Rendering
+
+Prefer readable conditional rendering.
+
+Avoid deeply nested ternary expressions.
+
+Extract complex rendering decisions into:
+
+- Variables
+- Helper functions
+- Components
+
+when appropriate.
+
+## React 19
+
+Use React 19 features when they provide a clear benefit and are compatible with the existing architecture.
+
+Do not migrate existing code to newer React APIs unless there is a clear reason.
+
+## Re-rendering
+
+Avoid unnecessary state updates and unnecessary parent re-renders.
+
+Do not add memoization everywhere.
+
+First understand the actual rendering behavior before optimizing.

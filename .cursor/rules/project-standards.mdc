@@ -1,0 +1,109 @@
+---
+description: Core development standards for the React application
+alwaysApply: true
+---
+
+# Project Development Standards
+
+## Technology
+
+This project uses:
+
+- React 19.2.8
+- TypeScript
+- Functional React components
+
+Always check package.json before assuming a library or version.
+
+Follow the existing technology choices and project conventions.
+
+## General Principles
+
+- Prefer simple and readable solutions.
+- Follow existing project patterns before introducing new patterns.
+- Reuse existing components, hooks, utilities, services, and types.
+- Avoid unnecessary abstractions.
+- Avoid duplicate logic.
+- Keep modules focused on a single responsibility.
+- Prefer composition over unnecessary inheritance.
+- Prefer explicit and readable code over clever code.
+
+## Existing Codebase
+
+The existing codebase is the primary source of truth.
+
+Before creating something new:
+
+1. Search for similar implementations.
+2. Identify existing reusable code.
+3. Follow the established naming and folder conventions.
+4. Reuse existing utilities and components where appropriate.
+
+Do not introduce a new pattern if an established project pattern already solves the problem.
+
+## Changes
+
+Make the smallest change necessary to satisfy the requirement.
+
+Do not:
+
+- Modify unrelated files.
+- Perform unrelated refactoring.
+- Rename files without a reason.
+- Replace existing libraries without a requirement.
+- Introduce new dependencies without justification.
+
+## Dependencies
+
+Before adding a dependency:
+
+1. Check whether the functionality already exists in the project.
+2. Check whether an existing dependency can solve the problem.
+3. Consider bundle size and maintenance impact.
+4. Follow the project's existing dependency choices.
+
+Do not add a library for a problem that can reasonably be solved with existing project capabilities.
+
+## Code Quality
+
+Code should be:
+
+- Readable
+- Maintainable
+- Testable
+- Type safe
+- Consistent with the existing codebase
+
+## Error Handling
+
+Do not silently ignore errors.
+
+Handle expected errors explicitly.
+
+Follow the project's existing error handling and notification patterns.
+
+Do not expose internal implementation details to users.
+
+## Comments
+
+Do not add comments that simply explain obvious code.
+
+Add comments when they explain:
+
+- Why a non-obvious decision was made.
+- Important business rules.
+- Workarounds.
+- External constraints.
+- Complex algorithms.
+
+Prefer improving the code rather than adding comments to explain unnecessarily complicated code.
+
+## Validation
+
+Before considering a change complete:
+
+1. Run relevant tests.
+2. Run TypeScript checks.
+3. Run linting when available.
+4. Review the final diff.
+5. Check for unrelated changes.

@@ -1,0 +1,154 @@
+---
+description: Project architecture and dependency rules
+alwaysApply: true
+---
+
+# Project Architecture
+
+## Primary Principle
+
+The existing project architecture is the source of truth.
+
+Before introducing a new architectural pattern:
+
+1. Inspect the project structure.
+2. Find similar implementations.
+3. Understand existing dependency relationships.
+4. Identify established conventions.
+5. Reuse existing patterns when appropriate.
+
+Do not introduce new architecture without a clear reason.
+
+## Separation of Responsibilities
+
+Keep these concerns separated where appropriate:
+
+### Presentation
+
+Responsible for:
+
+- Rendering
+- User interaction
+- UI state
+- Component composition
+
+### Business Logic
+
+Responsible for:
+
+- Business rules
+- Domain calculations
+- Business workflows
+- Reusable application logic
+
+### Data Access
+
+Responsible for:
+
+- API communication
+- Data fetching
+- Request transformation
+- Response transformation
+- Data access error handling
+
+Follow the actual project folder structure rather than creating layers simply because they are theoretically desirable.
+
+## Dependency Direction
+
+Avoid:
+
+- Circular dependencies
+- Services importing UI components
+- Shared modules depending on feature-specific modules
+- Infrastructure details leaking unnecessarily into presentation components
+
+Prefer clear dependency direction toward reusable lower-level modules.
+
+## Feature Boundaries
+
+Feature-specific code should remain within its feature unless there is a clear reason for reuse.
+
+Avoid moving code into shared modules prematurely.
+
+## Shared Modules
+
+Before adding code to a shared module:
+
+1. Confirm that it is genuinely shared.
+2. Check whether the abstraction is stable.
+3. Ensure it does not introduce unnecessary coupling.
+
+## Components
+
+Components should primarily handle presentation and user interaction.
+
+Avoid placing complex business workflows directly inside UI components.
+
+## Services
+
+Services should have clear responsibilities.
+
+Avoid creating large "god services" that contain unrelated functionality.
+
+## Utilities
+
+Utilities should contain generic, reusable functionality.
+
+Do not place business-specific logic into generic utility modules.
+
+## State
+
+Do not introduce global state for local concerns.
+
+Before adding shared state:
+
+1. Check whether local state is sufficient.
+2. Check whether state can be derived.
+3. Check whether an existing context or state solution already handles the requirement.
+4. Avoid introducing another state management mechanism.
+
+## New Dependencies
+
+Before adding a dependency:
+
+- Search for existing solutions.
+- Evaluate whether the dependency is necessary.
+- Consider bundle size.
+- Consider maintenance.
+- Consider security.
+- Consider compatibility.
+- Follow existing project conventions.
+
+## Refactoring
+
+Do not perform unrelated architectural refactoring during feature development.
+
+If an architectural issue is discovered outside the requested scope:
+
+1. Document the issue.
+2. Explain its impact.
+3. Recommend a separate refactoring task.
+
+## New Features
+
+For a new feature:
+
+1. Inspect similar existing features.
+2. Identify the appropriate feature boundary.
+3. Reuse existing components and services.
+4. Follow established dependency patterns.
+5. Keep the implementation focused.
+6. Add appropriate tests.
+
+## Architecture Decisions
+
+When a significant architectural decision is required, explain:
+
+- Current approach
+- Problem
+- Proposed approach
+- Alternatives considered
+- Trade-offs
+- Impact
+
+Prefer the simplest solution that satisfies the requirements.

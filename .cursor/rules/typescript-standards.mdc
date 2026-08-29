@@ -1,0 +1,146 @@
+---
+description: TypeScript coding and type safety standards
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+alwaysApply: false
+---
+
+# TypeScript Standards
+
+## Type Safety
+
+Prefer strong typing throughout the application.
+
+Avoid any unless there is a clear and documented reason.
+
+Prefer:
+
+const user: User = response;
+
+over:
+
+const user: any = response;
+
+## Existing Types
+
+Before creating a new type:
+
+1. Search the codebase for an existing equivalent.
+2. Reuse the existing type when appropriate.
+3. Extend or compose existing types when appropriate.
+
+Do not create duplicate types representing the same domain concept.
+
+## Interfaces and Types
+
+Follow the existing project convention for choosing between interface and type.
+
+Do not introduce a new convention within a single feature.
+
+## Any
+
+Avoid any.
+
+If any is unavoidable:
+
+1. Keep its scope as small as possible.
+2. Document why it is required.
+3. Consider whether unknown is more appropriate.
+
+## Unknown
+
+Use unknown when receiving data whose type is not known.
+
+Narrow or validate unknown before using it.
+
+## Type Assertions
+
+Avoid unnecessary type assertions.
+
+Avoid:
+
+const user = data as User;
+
+when the data can be correctly typed at the source.
+
+Use type assertions only when the type relationship is genuinely guaranteed.
+
+## Non-null Assertions
+
+Avoid unnecessary non-null assertions:
+
+user!.profile!.name
+
+Prefer explicit handling:
+
+if (!user?.profile) {
+  return;
+}
+
+## Optional Values
+
+Handle null and undefined explicitly.
+
+Use optional chaining when appropriate:
+
+user?.profile?.name
+
+Do not hide potential application errors by blindly using optional chaining everywhere.
+
+## Function Types
+
+Use explicit parameter and return types where they improve readability and safety.
+
+Do not add unnecessary type annotations when TypeScript can infer the type clearly.
+
+## Generics
+
+Use generics when they improve type safety and reuse.
+
+Avoid overly complex generic types that make the code difficult to understand.
+
+## Utility Types
+
+Use built-in TypeScript utility types where appropriate:
+
+- Partial
+- Pick
+- Omit
+- Record
+- Required
+- Readonly
+- ReturnType
+- Parameters
+
+Do not recreate existing TypeScript utilities.
+
+## API Data
+
+Do not treat API responses as any.
+
+Define appropriate request and response types.
+
+If runtime validation is required by the project, follow the existing validation mechanism.
+
+## Enums
+
+Follow the project's existing convention.
+
+Do not introduce enums when an existing union type or project convention is more appropriate.
+
+## Type Duplication
+
+Avoid multiple types describing the same concept.
+
+If the same type is needed in several places, consider placing it in the appropriate shared or domain location.
+
+## Suppressing Errors
+
+Do not use:
+
+@ts-ignore
+
+or similar suppression mechanisms unless absolutely necessary.
+
+If suppression is required, explain why and keep it narrowly scoped.
