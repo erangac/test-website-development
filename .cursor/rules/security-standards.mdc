@@ -1,0 +1,104 @@
+---
+description: Frontend security standards
+globs:
+  - "src/**/*.ts"
+  - "src/**/*.tsx"
+alwaysApply: false
+---
+
+# Security Standards
+
+## General
+
+Treat all external input as untrusted.
+
+This includes:
+
+- User input
+- URL parameters
+- Query parameters
+- API responses
+- Browser storage
+- External content
+
+## XSS
+
+Do not use dangerouslySetInnerHTML unless absolutely necessary.
+
+If it is required:
+
+1. Understand the source of the HTML.
+2. Ensure it is appropriately sanitized.
+3. Follow the project's existing sanitization mechanism.
+
+Never render untrusted HTML directly.
+
+## Authentication
+
+Use the application's existing authentication mechanism.
+
+Do not implement independent authentication flows inside individual components.
+
+Do not expose:
+
+- Passwords
+- Access tokens
+- Refresh tokens
+- API secrets
+- Private keys
+
+through logs, UI, or client-visible configuration unless explicitly required by the architecture.
+
+## Authorization
+
+Never rely on frontend authorization for security.
+
+Frontend checks should only control user experience.
+
+Backend authorization must enforce actual permissions.
+
+## Storage
+
+Do not store sensitive information in localStorage or sessionStorage unless explicitly required and approved by the security architecture.
+
+## Logging
+
+Do not log:
+
+- Passwords
+- Tokens
+- API secrets
+- Personal sensitive information
+- Authentication headers
+
+Use the project's existing logging mechanism.
+
+## URLs
+
+Validate or safely construct user-controlled URLs.
+
+Be careful with redirects and external navigation.
+
+## Dependencies
+
+Do not add dependencies without considering:
+
+- Security history
+- Maintenance
+- Compatibility
+- Necessity
+
+## API Data
+
+Treat API responses as untrusted input.
+
+Do not assume API data is safe simply because it comes from the application's backend.
+
+## Security Changes
+
+For security-sensitive changes:
+
+1. Identify the threat.
+2. Identify the trust boundary.
+3. Explain the mitigation.
+4. Add appropriate tests.
